@@ -23,7 +23,7 @@ Branches:
 Todo Lite app with core todo functionality, sorting, persistence behavior, tests, and bonus extensions.
 
 Branches:
-- `main`
+- `todo-lite/main`
 - `feature/todo-lite-bonus-extensions`
 
 Known local test result:
@@ -40,5 +40,4 @@ itc-assignments/
   service-health-pack/
   todo-lite/
   todo-pro-flask/
-
-
+```
