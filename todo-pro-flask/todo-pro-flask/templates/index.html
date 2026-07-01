@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Todo++ Pro</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <main class="app" role="main">
+    <h1>Todo<span class="accent">++</span> Pro</h1>
+
+    <!-- Add task -->
+    <section class="add-section" aria-label="Add a new task">
+      <div class="add-row">
+        <input
+          id="new-title"
+          type="text"
+          placeholder="New task title…"
+          aria-label="New task title"
+          autocomplete="off"
+          maxlength="200"
+        />
+        <button id="btn-add" aria-label="Add task">Add</button>
+        <button id="btn-seed" aria-label="Seed 1000 tasks">Seed 1000</button>
+      </div>
+      <p id="add-error" class="error-msg" role="alert" aria-live="polite"></p>
+    </section>
+
+    <!-- Filters -->
+    <nav class="filter-bar" aria-label="Task filters">
+      <button class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+      <button class="filter-btn" data-filter="active" aria-pressed="false">Active</button>
+      <button class="filter-btn" data-filter="completed" aria-pressed="false">Completed</button>
+    </nav>
+
+    <!-- Search -->
+    <section class="search-section" aria-label="Search tasks">
+      <input
+        id="search-box"
+        type="search"
+        placeholder="Search tasks…"
+        aria-label="Search tasks"
+        autocomplete="off"
+      />
+    </section>
+
+    <!-- Task list -->
+    <section aria-label="Task list">
+      <ul id="task-list" aria-label="Tasks" role="list"></ul>
+      <p id="empty-msg" class="empty-msg" hidden>No tasks here.</p>
+    </section>
+
+    <!-- Import / Export -->
+    <section class="io-section" aria-label="Import and export">
+      <button id="btn-export" aria-label="Export tasks as JSON">Export JSON</button>
+      <label class="import-label" aria-label="Import tasks from JSON file">
+        Import JSON
+        <input id="import-file" type="file" accept=".json,application/json" hidden />
+      </label>
+    </section>
+
+    <!-- Latency log -->
+    <section class="latency-section" aria-label="Performance log">
+      <h2>Latency log <span class="hint">(ms)</span></h2>
+      <div id="latency-log" role="log" aria-live="polite" aria-label="Latency measurements"></div>
+    </section>
+
+    <!-- Keyboard hint -->
+    <footer class="shortcuts-hint" aria-label="Keyboard shortcuts">
+      <kbd>Enter</kbd> add &nbsp;|&nbsp;
+      <kbd>↑↓</kbd> navigate &nbsp;|&nbsp;
+      <kbd>Space</kbd> toggle &nbsp;|&nbsp;
+      <kbd>/</kbd> search &nbsp;|&nbsp;
+      <kbd>Esc</kbd> clear search &nbsp;|&nbsp;
+      <kbd>Ctrl+Z</kbd> undo &nbsp;|&nbsp;
+      <kbd>Ctrl+Shift+Z</kbd> redo
+    </footer>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
