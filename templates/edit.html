@@ -40,6 +40,7 @@
 
   <form class="edit-form" action="/edit/{{ task.id }}" method="post">
     <input type="hidden" name="filter" value="{{ current_filter }}">
+    <input type="hidden" name="sort" value="{{ current_sort }}">
     <input
       type="text"
       name="text"
@@ -50,7 +51,7 @@
     >
     <div class="actions">
       <button type="submit" aria-label="Save task">Save</button>
-      <a class="cancel" href="/?filter={{ current_filter }}">Cancel</a>
+      <a class="cancel" href="/?filter={{ current_filter }}&sort={{ current_sort }}">Cancel</a>
     </div>
   </form>
 </body>

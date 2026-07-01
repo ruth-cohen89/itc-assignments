@@ -43,6 +43,20 @@
       color: #000;
     }
 
+    /* Sort bar */
+    .sort-options { display: flex; gap: 12px; margin-bottom: 16px; }
+    .sort-options a {
+      text-decoration: none;
+      color: #555;
+      padding: 4px 0;
+      font-size: 0.9rem;
+    }
+    .sort-options a.active {
+      font-weight: bold;
+      text-decoration: underline;
+      color: #000;
+    }
+
     /* Task list */
     ul { list-style: none; padding: 0; margin: 0; }
     li {
@@ -89,6 +103,7 @@
 
   <form class="add-form" action="/add" method="post" aria-label="Add new task">
     <input type="hidden" name="filter" value="{{ current_filter }}">
+    <input type="hidden" name="sort" value="{{ current_sort }}">
     <input
       type="text"
       name="text"
@@ -100,9 +115,15 @@
   </form>
 
   <nav class="filters" aria-label="Filter tasks">
-    <a href="/?filter=all"       class="{{ 'active' if current_filter == 'all' }}"       aria-current="{{ 'page' if current_filter == 'all' }}">All</a>
-    <a href="/?filter=active"    class="{{ 'active' if current_filter == 'active' }}"    aria-current="{{ 'page' if current_filter == 'active' }}">Active</a>
-    <a href="/?filter=completed" class="{{ 'active' if current_filter == 'completed' }}" aria-current="{{ 'page' if current_filter == 'completed' }}">Completed</a>
+    <a href="/?filter=all&sort={{ current_sort }}"       class="{{ 'active' if current_filter == 'all' }}"       aria-current="{{ 'page' if current_filter == 'all' }}">All</a>
+    <a href="/?filter=active&sort={{ current_sort }}"    class="{{ 'active' if current_filter == 'active' }}"    aria-current="{{ 'page' if current_filter == 'active' }}">Active</a>
+    <a href="/?filter=completed&sort={{ current_sort }}" class="{{ 'active' if current_filter == 'completed' }}" aria-current="{{ 'page' if current_filter == 'completed' }}">Completed</a>
+  </nav>
+
+  <nav class="sort-options" aria-label="Sort tasks">
+    <a href="/?filter={{ current_filter }}&sort=default" class="{{ 'active' if current_sort == 'default' }}" aria-current="{{ 'page' if current_sort == 'default' }}" aria-label="Sort by date added">Date added</a>
+    <a href="/?filter={{ current_filter }}&sort=alpha"   class="{{ 'active' if current_sort == 'alpha' }}"   aria-current="{{ 'page' if current_sort == 'alpha' }}"   aria-label="Sort alphabetically">A-Z</a>
+    <a href="/?filter={{ current_filter }}&sort=status"  class="{{ 'active' if current_sort == 'status' }}"  aria-current="{{ 'page' if current_sort == 'status' }}"  aria-label="Sort by status, active first">By status</a>
   </nav>
 
   {% if tasks %}
@@ -112,6 +133,7 @@
       <span>{{ task.text }}</span>
       <form action="/toggle/{{ task.id }}" method="post">
         <input type="hidden" name="filter" value="{{ current_filter }}">
+        <input type="hidden" name="sort" value="{{ current_sort }}">
         <button
           type="submit"
           aria-label="{{ 'Mark task not done: ' if task.completed else 'Mark task done: ' }}{{ task.text }}"
@@ -119,7 +141,7 @@
       </form>
       <a
         class="edit-link"
-        href="/edit/{{ task.id }}?filter={{ current_filter }}"
+        href="/edit/{{ task.id }}?filter={{ current_filter }}&sort={{ current_sort }}"
         aria-label="Edit task: {{ task.text }}"
       >Edit</a>
     </li>
