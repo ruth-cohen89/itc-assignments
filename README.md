@@ -27,6 +27,10 @@ curl -i http://127.0.0.1:8053/metrics
 ```
 
 > `/readyz` returns 503 for the first 4 seconds after startup, then 200.
+> Override warm-up duration with `WARMUP_SECONDS` (default 4, invalid values fall back to 4):
+> ```powershell
+> $env:WARMUP_SECONDS="2"; python app.py
+> ```
 
 ## Run tests
 
