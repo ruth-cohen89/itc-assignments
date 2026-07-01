@@ -10,5 +10,8 @@ def client():
     state.counters["/healthz"] = 0
     state.counters["/readyz"] = 0
     state.counters["/metrics"] = 0
+    state.counters["readyz_not_ready"] = 0
+    for key in state.latency_buckets:
+        state.latency_buckets[key] = 0
     with flask_app.test_client() as c:
         yield c

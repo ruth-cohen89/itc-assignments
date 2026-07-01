@@ -32,6 +32,13 @@ curl -i http://127.0.0.1:8053/metrics
 > $env:WARMUP_SECONDS="2"; python app.py
 > ```
 
+## Metrics
+
+`/metrics` exposes plain-text counters, including:
+
+- `readyz_not_ready_total` — count of `/readyz` calls that returned 503 during warm-up (successful 200 responses are not counted here).
+- A simple in-memory latency histogram, global across all routes: `latency_bucket_le_10ms`, `latency_bucket_le_50ms`, `latency_bucket_le_100ms`, `latency_bucket_gt_100ms`.
+
 ## Run tests
 
 ```

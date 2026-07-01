@@ -29,6 +29,24 @@ def test_readyz_after_warmup_body(client):
     assert b"ready" in response.data
 
 
+# --- readyz_not_ready_total tests ---
+
+def test_readyz_not_ready_total_increments_on_503(client):
+    state.start_time = time.time()
+    client.get("/readyz")
+    response = client.get("/metrics")
+    body = response.data.decode()
+    assert "readyz_not_ready_total 1" in body
+
+
+def test_readyz_not_ready_total_not_incremented_on_200(client):
+    state.start_time = time.time() - 10
+    client.get("/readyz")
+    response = client.get("/metrics")
+    body = response.data.decode()
+    assert "readyz_not_ready_total 0" in body
+
+
 # --- WARMUP_SECONDS env var tests ---
 
 def test_default_warmup_is_4(monkeypatch):
